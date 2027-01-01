@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BenchFit — Yeonwoo Cho</title>
+  <meta name="description" content="A web app that researches benchmarks for a marketing campaign, shows the sources and scores the results. Case study by Yeonwoo Cho.">
+  <link rel="stylesheet" href="../css/style.css?v=125">
+</head>
+<body class="rrr bf">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top top--index grid">
+    <a class="top__title" href="../index.html"><img class="top__logo" src="../assets/images/yeonwoo-cho.png" width="689" height="246" alt="Yeonwoo Cho"></a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="../index.html#work" aria-current="true">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <p class="work__row grid">
+      <span class="work__no">(002)</span>
+      <span class="work__title">AI product design</span>
+      <span class="work__meta">2026.12</span>
+    </p>
+    <div class="cover">
+      <div class="cover__main">
+        <div class="cover__text">
+          <h1 class="cover__logo"><img src="../assets/images/benchfit/logo-cover.webp?v=1" width="1934" height="300" alt="BenchFit"></h1>
+          <div class="cover__intro">
+            <p>For junior marketers who have results but no standard to judge them, <em>BenchFit</em> is a live web app that researches benchmarks for their campaign, with sources and a confidence rating for each metric.</p>
+            <p>The marketer edits and approves the benchmark, then enters the results and receives a report with a verdict for each metric and next steps.</p>
+          </div>
+        </div>
+        <div class="cover__desk">
+          <img class="cover__laptop" src="../assets/images/benchfit/cover-laptop.webp?v=1" width="2000" height="1608" alt="Laptop showing a BenchFit evaluation report" draggable="false">
+          <img class="cover__card" src="../assets/images/benchfit/cover-card.webp?v=1" width="1000" height="1281" alt="Shareable result card, six of six metrics within benchmark" draggable="false">
+        </div>
+      </div>
+    </div>
+
+    <section class="case grid">
+      <h2 class="label">Project detail</h2>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Concept, UX/UI design, AI agent build</dd></div>
+        <div><dt>Team</dt><dd>Individual project</dd></div>
+        <div><dt>Tools</dt><dd>Python, Streamlit, Gemini, Tavily, Claude Code</dd></div>
+        <div><dt>Links</dt><dd><a href="https://benchfit.streamlit.app">Live site</a><br><a href="https://github.com/yeonwoo357/benchfit">GitHub</a></dd></div>
+      </dl>
+    </section>
+
+    <section class="doc" id="background">
+      <h2 class="label">Background</h2>
+      <div class="doc__body">
+        <div class="doc__cols">
+          <p>Junior marketers have campaign results but no standard to judge them against. This project began when, as a junior marketer, I was asked to report on campaign performance at short notice.</p>
+          <p>The normal range for a metric depends on the industry, company size, channel, audience and goal. Without that context, a number on its own does not say whether a campaign went well.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc" id="pain-points">
+      <h2 class="label">Pain points</h2>
+      <div class="doc__body">
+        <ol class="pains">
+          <li><h3>No one to check with</h3><p>A manager is not always available to confirm which KPIs belong in the report, and a junior marketer cannot easily check each decision alone.</p></li>
+          <li><h3>AI answers are hard to trust</h3><p>Gemini, Claude and ChatGPT can give false figures or sources, with few ways to check them. The user also has to choose the KPIs and write a detailed prompt.</p></li>
+          <li><h3>Sources disagree</h3><p>In one research run, seven websites gave conversion rates for beauty and skincare that ranged from 1.76% to 7.26%.</p></li>
+          <li><h3>Research by hand is slow</h3><p>Finding reports and comparing them one by one takes time that a short deadline does not allow.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="doc" id="users">
+      <h2 class="label">Users</h2>
+      <div class="doc__body">
+        <div class="doc__cols">
+          <div><h4>Primary</h4><p>A junior marketer who reports campaign results and has little experience of what is normal for a channel.</p></div>
+          <div><h4>Secondary</h4><p>A manager who reads the exported report.</p></div>
+        </div>
+        <table class="grid-table answers stories">
+          <thead><tr><th scope="col">As a junior marketer, I want to</th><th scope="col">So that I can</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Describe my campaign without technical terms</th><td data-label="So that I can">Start without help</td></tr>
+            <tr><th scope="row">See a benchmark with its sources</th><td data-label="So that I can">Defend it to my manager</td></tr>
+            <tr><th scope="row">Know which results are weak and what to do next</th><td data-label="So that I can">Write my report</td></tr>
+          </tbody>
+        </table>
+        <p class="doc__note">This profile is based on my own experience. It has not been validated with user research.</p>
+      </div>
+    </section>
+
+    <section class="doc" id="goals">
+      <h2 class="label">Scope</h2>
+      <div class="doc__body">
+        <div class="doc__cols">
+          <div><h4>Goals</h4><ul class="plain"><li>Give a sourced benchmark for a specific campaign</li><li>Keep the final decision with the marketer</li><li>Prevent the results from influencing the benchmark</li><li>Explain each verdict in plain language</li></ul></div>
+          <div><h4>Non-goals</h4><ul class="plain"><li>Connect to ad accounts</li><li>Manage or optimise campaigns</li><li>Predict future results</li><li>Replace primary market research</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc" id="difference">
+      <h2 class="label">How it differs <br>from chatbots</h2>
+      <div class="doc__body">
+        <table class="grid-table answers versus">
+          <thead><tr><th scope="col">Task</th><th scope="col">General chatbot</th><th scope="col">With BenchFit</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Choose the KPIs</th><td data-label="General chatbot">The user decides which ones matter</td><td data-label="With BenchFit"><strong>Suggested</strong> for the channel, and open to change</td></tr>
+            <tr><th scope="row">Research</th><td data-label="General chatbot">The user writes a detailed prompt</td><td data-label="With BenchFit">A <strong>fixed process</strong> that researches each metric</td></tr>
+            <tr><th scope="row">Check the sources</th><td data-label="General chatbot">The user judges whether they are real</td><td data-label="With BenchFit">Sources are shown, and citations <strong>not in the search results are removed</strong></td></tr>
+            <tr><th scope="row">Judge the evidence</th><td data-label="General chatbot">The user decides how far to trust it</td><td data-label="With BenchFit">Rated <strong>High, Medium or Low</strong> by how many independent websites support it and how recent they are</td></tr>
+            <tr><th scope="row">Set the standard</th><td data-label="General chatbot">No fixed point where it is agreed</td><td data-label="With BenchFit">The marketer <strong>edits and approves</strong> it before entering any results</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc doc--wide" id="flow">
+      <h2 class="label">User flow</h2>
+      <div class="doc__body">
+        <p class="swipe">Swipe sideways to see the whole flow.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="User flow diagram"><svg class="system" viewBox="-1 0 1192 376" role="img" aria-labelledby="flow-t"><title id="flow-t">User flow in three stages. Campaign: the marketer describes the campaign, and BenchFit researches and drafts a range for each metric. Benchmark: the marketer edits and approves the draft, and BenchFit locks it and opens the Results step. Results: the marketer enters the results, BenchFit scores each metric, the marketer reads the report, and BenchFit prepares the exports. The marketer can correct the numbers and score again.</title><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z"/></marker></defs><text class="stage" x="240" y="22">1. Campaign</text><text class="stage" x="516" y="22">2. Benchmark</text><text class="stage" x="930" y="22">3. Results</text><line x1="0" x2="1190" y1="38" y2="38"/><line x1="0" x2="1190" y1="214" y2="214"/><line x1="0" x2="1190" y1="374" y2="374"/><text class="lane" x="0" y="139">Marketer</text><text class="lane" x="0" y="299">BenchFit</text><path class="flow" d="M240 176V250"/><path class="flow" d="M362 294H378V134H392"/><path class="flow" d="M516 176V250"/><path class="flow" d="M638 294H654V134H668"/><path class="flow" d="M792 176V250"/><path class="flow" d="M914 294H930V134H944"/><path class="flow" d="M1068 176V250"/><path class="flow flow--back" d="M1068 92V64H792V90"/><text class="loop-text" x="930" y="58">Correct the numbers and score again</text><g class=""><rect x="118" y="92" width="244" height="84"/><text class="stage" x="240" y="128">Describes the campaign</text><text x="240" y="150">Business, channel, goal, audience</text></g><g class="ai"><rect x="118" y="252" width="244" height="84"/><text class="stage" x="240" y="288">Researches and drafts</text><text x="240" y="310">Web search, a range per metric</text></g><g class="gate"><rect x="394" y="92" width="244" height="84"/><text class="stage" x="516" y="128">Edits and approves</text><text x="516" y="150">Range, reasoning, sources</text></g><g class="ai"><rect x="394" y="252" width="244" height="84"/><text class="stage" x="516" y="288">Locks the benchmark</text><text x="516" y="310">Opens the Results step</text></g><g class=""><rect x="670" y="92" width="244" height="84"/><text class="stage" x="792" y="128">Enters the results</text><text x="792" y="150">Optional: spend and ad copy</text></g><g class="ai"><rect x="670" y="252" width="244" height="84"/><text class="stage" x="792" y="288">Scores each metric</text><text x="792" y="310">Saves the run</text></g><g class=""><rect x="946" y="92" width="244" height="84"/><text class="stage" x="1068" y="128">Reads the report</text><text x="1068" y="150">Verdicts and next steps</text></g><g class="ai"><rect x="946" y="252" width="244" height="84"/><text class="stage" x="1068" y="288">Prepares exports</text><text x="1068" y="310">PDF, CSV, image card</text></g></svg></div>
+      </div>
+    </section>
+
+    <section class="doc doc--wide" id="architecture">
+      <h2 class="label">Architecture</h2>
+      <div class="doc__body">
+        <p class="swipe">Swipe sideways to see the whole diagram.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Architecture diagram"><svg class="system" viewBox="-1 0 1192 530" role="img" aria-labelledby="arch-t"><title id="arch-t">Architecture. The marketer uses the Streamlit app in a web browser. The app talks to the agent, keeps a run log and creates the exports. The agent runs a targeted search, a gap review, a broadening search, a benchmark draft and a confidence check. After approval by the marketer it scores the results and can review ad copy. The agent uses the Gemini API and searches the live web through the Tavily Search API.</title><text class="lane" x="0" y="20">Marketer</text><text class="lane" x="216" y="20">Streamlit app</text><text class="lane" x="536" y="20">Agent</text><text class="lane" x="990" y="20">Services</text><g class=""><rect x="0" y="132" width="150" height="72"/><text class="stage" x="75" y="173">Web browser</text></g><rect class="frame" x="204" y="34" width="264" height="274"/><g class=""><rect x="216" y="40" width="240" height="72"/><text class="stage" x="336" y="70">Steps, approval, report</text><text x="336" y="92">app.py</text></g><g class=""><rect x="216" y="132" width="240" height="72"/><text class="stage" x="336" y="162">Campaign and results forms</text><text x="336" y="184">intake.py</text></g><g class=""><rect x="216" y="224" width="240" height="72"/><text class="stage" x="336" y="254">Visual design</text><text x="336" y="276">style.py</text></g><g class=""><rect x="216" y="364" width="240" height="72"/><text class="stage" x="336" y="394">Run log and trends</text><text x="336" y="416">history.py</text></g><g class=""><rect x="216" y="456" width="240" height="72"/><text class="stage" x="336" y="486">PDF, CSV, image card</text><text x="336" y="508">report_export.py</text></g><g class="ai"><rect x="536" y="40" width="392" height="48"/><text class="stage in" x="548" y="69">1. Targeted search</text><text class="in" x="696" y="69">plans queries, reads results</text></g><path class="flow" d="M732 88V99"/><g class="ai"><rect x="536" y="100" width="392" height="48"/><text class="stage in" x="548" y="129">2. Gap review</text><text class="in" x="696" y="129">finds thin evidence, searches again</text></g><path class="flow" d="M732 148V159"/><g class="ai"><rect x="536" y="160" width="392" height="48"/><text class="stage in" x="548" y="189">3. Broadening</text><text class="in" x="696" y="189">general search for missing metrics</text></g><path class="flow" d="M732 208V219"/><g class="ai"><rect x="536" y="220" width="392" height="48"/><text class="stage in" x="548" y="249">4. Benchmark draft</text><text class="in" x="696" y="249">range, reasoning, sources</text></g><path class="flow" d="M732 268V279"/><g class=""><rect x="536" y="280" width="392" height="48"/><text class="stage in" x="548" y="309">5. Confidence check</text><text class="in" x="696" y="309">rules in code, no AI</text></g><g class="gate"><rect x="536" y="352" width="392" height="48"/><text class="stage" x="732" y="381">Approval by the marketer</text></g><path class="flow" d="M732 328V351"/><g class="ai"><rect x="536" y="424" width="392" height="48"/><text class="stage in" x="548" y="453">6. Scoring</text><text class="in" x="696" y="453">verdict and feedback</text></g><g class="ai"><rect x="536" y="480" width="392" height="48"/><text class="stage in" x="548" y="509">7. Copy review</text><text class="in" x="696" y="509">tone and clarity, optional</text></g><path class="flow" d="M732 400V423"/><g class=""><rect x="990" y="40" width="200" height="72"/><text class="stage" x="1090" y="70">Gemini API</text><text x="1090" y="92">gemini-3.5-flash-lite</text></g><g class=""><rect x="990" y="160" width="200" height="72"/><text class="stage" x="1090" y="190">Query to pages</text><text x="1090" y="212">search.py</text></g><g class=""><rect x="990" y="280" width="200" height="72"/><text class="stage" x="1090" y="310">Tavily Search API</text><text x="1090" y="332">live web search</text></g><path class="flow both" d="M151 168H203"/><path class="flow both" d="M469 168H535"/><path class="flow both" d="M929 76H989"/><path class="flow both" d="M929 196H989"/><path class="flow both" d="M1090 233V279"/><path class="flow both" d="M336 309V363"/><path class="flow" d="M440 308V336H486V492H458"/></svg></div>
+        <div class="doc__three">
+          <div><h4>AI agent</h4><p>Handles the open-ended work. It decides what to search for, weighs the sources and writes the reasoning in plain language.</p></div>
+          <div><h4>Marketer</h4><p>Holds the decision. The agent’s benchmark is only a draft until the marketer, who knows the campaign, approves it.</p></div>
+          <div><h4>Rules in code</h4><p>Check what should not depend on the AI’s opinion, such as whether a cited page was really in the search results.</p></div>
+        </div>
+        <p class="doc__note">The app runs on Streamlit Community Cloud. API keys stay on the server.</p>
+      </div>
+    </section>
+
+    <section class="doc doc--wide" id="steps">
+      <h2 class="label">Service flow</h2>
+      <div class="doc__body">
+        <ol class="steps">
+        <li class="step">
+          <div class="step__text">
+            <h3><span>1</span>Describe the campaign</h3>
+            <dl><div><dt>Business</dt><dd>Product, company size and customer</dd></div><div><dt>Campaign</dt><dd>Channel, type, goal and audience</dd></div><div><dt>Metrics</dt><dd>Suggested KPIs, open to change</dd></div></dl>
+          </div>
+          <div class="step__visual"><div class="laptop"><div class="laptop__screen"><img src="../assets/images/benchfit/campaign.jpg?v=1" width="1800" height="1125" alt="Campaign form filled in for a vegan skincare startup launching a product on Instagram" loading="lazy"></div></div></div>
+        </li>
+        <li class="step">
+          <div class="step__text">
+            <h3><span>2</span>Research in three passes</h3>
+            <dl><div><dt>Pass 1</dt><dd>Search for the chosen metrics</dd></div><div><dt>Pass 2</dt><dd>Fill in thin or outdated evidence</dd></div><div><dt>Pass 3</dt><dd>Search wider for metrics still short of sources</dd></div></dl>
+          </div>
+          <div class="step__visual">        <table class="grid-table levels queries">
+          <thead><tr><th scope="col">Pass</th><th scope="col">Searches in the test run</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pass 1</th><td data-label="Searches in the test run"><ul><li>Instagram CTR conversion rate benchmark vegan skincare D2C 2025 2026</li><li>Instagram engagement rate benchmark beauty skincare D2C 2026</li></ul></td></tr>
+            <tr><th scope="row">Pass 2</th><td data-label="Searches in the test run"><ul><li>vegan skincare instagram ads benchmarks 2026</li><li>skincare startup ecommerce ROAS benchmarks instagram</li><li>instagram prospecting conversion campaign benchmarks beauty skincare</li><li>d2c skincare startup cpa roas benchmarks</li></ul></td></tr>
+            <tr><th scope="row">Pass 3</th><td data-label="Searches in the test run">Not needed</td></tr>
+          </tbody>
+        </table></div>
+        </li>
+        <li class="step">
+          <div class="step__text">
+            <h3><span>3</span>Draft the benchmark</h3>
+            <dl><div><dt>Range</dt><dd>One for each metric, with the reasoning</dd></div><div><dt>Sources</dt><dd>Citations not in the search results are removed</dd></div><div><dt>Confidence</dt><dd>Rated by the evidence behind it</dd></div></dl>
+          </div>
+          <div class="step__visual">        <table class="grid-table levels">
+          <thead><tr><th scope="col">Rating</th><th scope="col">Evidence behind it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="tag tag--good">High</span></th><td data-label="Evidence behind it">At least two independent websites, none known to be over two years old</td></tr>
+            <tr><th scope="row"><span class="tag tag--mid">Medium</span></th><td data-label="Evidence behind it">One independent source, or only a close match</td></tr>
+            <tr><th scope="row"><span class="tag tag--low">Low</span></th><td data-label="Evidence behind it">General knowledge, with no source found</td></tr>
+          </tbody>
+        </table></div>
+        </li>
+        <li class="step">
+          <div class="step__text">
+            <h3><span>4</span>Review and approve</h3>
+            <dl><div><dt>Review</dt><dd>Read the reasoning and open the sources</dd></div><div><dt>Edit</dt><dd>Change any range that does not fit</dd></div><div><dt>Approve</dt><dd>Lock the benchmark before scoring</dd></div></dl>
+          </div>
+          <div class="step__visual"><div class="laptop"><div class="laptop__screen"><img src="../assets/images/benchfit/review.jpg?v=1" width="1800" height="1125" alt="Benchmark draft with an editable range, reasoning, sources and a confidence rating" loading="lazy"></div></div></div>
+        </li>
+        <li class="step">
+          <div class="step__text">
+            <h3><span>5</span>Enter the results</h3>
+            <dl><div><dt>Numbers</dt><dd>One for each metric, only after approval</dd></div><div><dt>Optional</dt><dd>Spend, volume and ad copy</dd></div></dl>
+          </div>
+          <div class="step__visual"><div class="laptop"><div class="laptop__screen"><img src="../assets/images/benchfit/results.jpg?v=1" width="1800" height="1125" alt="Results form with six metrics, each showing the approved benchmark below the field" loading="lazy"></div></div></div>
+        </li>
+        <li class="step">
+          <div class="step__text">
+            <h3><span>6</span>Read the report</h3>
+            <dl><div><dt>Summary</dt><dd>An overview of the campaign</dd></div><div><dt>Verdicts</dt><dd>Above, within or below benchmark</dd></div><div><dt>Next steps</dt><dd>Actions based on the results</dd></div></dl>
+          </div>
+          <div class="step__visual"><div class="laptop"><div class="laptop__screen"><img src="../assets/images/benchfit/verdicts.jpg?v=1" width="1800" height="1125" alt="Report with an executive summary and a table of six metrics, all within benchmark" loading="lazy"></div></div></div>
+        </li>
+        <li class="step">
+          <div class="step__text">
+            <h3><span>7</span>Share the report</h3>
+            <dl><div><dt>PDF</dt><dd>The full report</dd></div><div><dt>CSV</dt><dd>One row for each metric</dd></div><div><dt>Image card</dt><dd>A snapshot of the verdicts</dd></div></dl>
+          </div>
+          <div class="step__visual"><div class="sheets"><img src="../assets/images/benchfit/example-pdf.jpg?v=1" width="1400" height="1980" alt="First page of the PDF report" loading="lazy"><img src="../assets/images/benchfit/example-card.webp?v=1" width="1080" height="1350" alt="Image card showing six of six metrics within benchmark" loading="lazy"></div></div>
+        </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="doc" id="example">
+      <h2 class="label">Test example</h2>
+      <div class="doc__body">
+        <h3 class="doc__lead">A vegan skincare startup, launching a product on Instagram</h3>
+        <dl class="brief">
+          <div><dt>Company</dt><dd>Startup, D2C</dd></div>
+          <div><dt>Goal and audience</dt><dd>Conversion, new audience</dd></div>
+          <div><dt>Spend and volume</dt><dd>$2,400 spend, 85K impressions, 1,950 clicks</dd></div>
+          <div><dt>Research</dt><dd>6 searches, 29 different pages, 31 seconds</dd></div>
+        </dl>
+        <p class="legend"><span><i></i>Approved benchmark</span><span><b></b>Actual result</span></p>
+        <ul class="ranges">
+          <li><h4>CTR</h4><div class="range" role="img" aria-label="CTR 2.3%, benchmark 1.0% to 2.81%"><i style="left:25.0%;width:45.2%"></i><b style="left:57.5%"><span>2.3%</span></b><em style="left:47.6%">1.0% to 2.81%</em></div><p><span class="tag tag--mid">Within</span></p><p><span class="ranges__src">Sources: </span><span class="nb">2.46%</span>; <span class="nb">2.81%</span>; <span class="nb">1.0% to 2.5%</span></p></li>
+          <li><h4>Engagement rate</h4><div class="range" role="img" aria-label="Engagement rate 3.5%, benchmark 2.0% to 4.5%"><i style="left:33.3%;width:41.7%"></i><b style="left:58.3%"><span>3.5%</span></b><em style="left:54.2%">2.0% to 4.5%</em></div><p><span class="tag tag--mid">Within</span></p><p><span class="ranges__src">Sources: </span><span class="nb">2.9%</span>; <span class="nb">2.0% to 2.5%</span>; <span class="nb">2.5% to 4.5%</span></p></li>
+          <li><h4>CPM</h4><div class="range" role="img" aria-label="CPM $28.24, benchmark $12.00 to $39.44"><i style="left:24.0%;width:54.9%"></i><b style="left:56.5%"><span>$28.24</span></b><em style="left:51.4%">$12.00 to $39.44</em></div><p><span class="tag tag--mid">Within</span></p><p><span class="ranges__src">Sources: </span><span class="nb">$25.86</span>; <span class="nb">$12 to $28</span>; <span class="nb">$39.44</span></p></li>
+          <li><h4>Conversion rate</h4><div class="range" role="img" aria-label="Conversion rate 2.4%, benchmark 1.76% to 3.75%"><i style="left:35.2%;width:39.8%"></i><b style="left:48.0%"><span>2.4%</span></b><em style="left:55.1%">1.76% to 3.75%</em></div><p><span class="tag tag--mid">Within</span></p><p><span class="ranges__src">Sources: </span><span class="nb">1.79%</span>; <span class="nb">1.8% to 2.3%</span>; <span class="nb">3.45% to 3.75%</span></p></li>
+          <li><h4>CPA</h4><div class="range" role="img" aria-label="CPA $51, benchmark $37.92 to $57.42"><i style="left:50.6%;width:26.0%"></i><b style="left:68.0%"><span>$51</span></b><em style="left:63.6%">$37.92 to $57.42</em></div><p><span class="tag tag--mid">Within</span></p><p><span class="ranges__src">Sources: </span><span class="nb">$37.92</span>; <span class="nb">$39.31</span>; <span class="nb">$51.56 to $57.42</span></p></li>
+          <li><h4>ROAS</h4><div class="range" role="img" aria-label="ROAS 1.5x, benchmark 1.04x to 3.2x"><i style="left:26.0%;width:54.0%"></i><b style="left:37.5%"><span>1.5x</span></b><em style="left:53.0%">1.04x to 3.2x</em></div><p><span class="tag tag--mid">Within</span></p><p><span class="ranges__src">Sources: </span><span class="nb">1.04x to 1.54x</span>; <span class="nb">1.6x to 3.2x</span>; <span class="nb">1.8x to 3.2x</span></p></li>
+        </ul>
+        <p class="doc__note">The draft was approved without changes. All six ranges were rated High. The agent also added average order value: $45 to $85, one source, Medium.</p>
+        <div class="doc__cols doc__cols--top">
+          <div><h4>What the report says</h4><p>The launch has a stable, healthy baseline. Creative and engagement are its strongest side. CPA and first-purchase ROAS sit on the leaner side of their ranges.</p></div>
+          <div><h4>What to do next</h4><p>Interest at the top of the funnel is solid. Long-term results depend on a better conversion rate and on bringing customers back after the first purchase.</p></div>
+        </div>
+        <div class="files">
+          <div>
+            <a class="files__pdf" href="../assets/files/benchfit-example-report.pdf" target="_blank" rel="noopener"><img src="../assets/images/benchfit/example-pdf.jpg?v=1" width="1400" height="1980" alt="Open the example PDF report in a new tab" loading="lazy"></a>
+            <h4>PDF report</h4>
+            <p>The full two-page report from this test.</p>
+            <p class="files__links"><a href="../assets/files/benchfit-example-report.pdf" target="_blank" rel="noopener">Open PDF</a><a href="../assets/files/benchfit-example-report.pdf" download>Download PDF</a></p>
+          </div>
+          <div>
+            <div class="files__csv" tabindex="0" role="region" aria-label="Contents of the example CSV file, scrolls sideways"><table><thead><tr><th scope="col">Metric</th><th scope="col">Actual</th><th scope="col">Benchmark</th><th scope="col">Verdict</th><th scope="col">Previous Run</th><th scope="col">% Change vs. Last Run</th><th scope="col">Feedback</th></tr></thead><tbody><tr><td>CTR</td><td>2.3%</td><td>1.0% - 2.81%</td><td>Within benchmark</td><td></td><td></td><td>At 2.3%, your click-through rate sits comfortably inside the healthy beauty industry range, demonstrating solid creative relevance with 1,950 clicks generated from 85K impressions. However, given the modest impression volume, monitor this closely as you scale spend to ensure creative fatigue doesn&#x27;t set in.</td></tr><tr><td>Engagement rate</td><td>3.5%</td><td>2.0% - 4.5%</td><td>Within benchmark</td><td></td><td></td><td>Your 3.5% engagement rate lands right in the upper-middle tier of the benchmark range, indicating strong organic-style resonance with your Instagram audience. This healthy interaction level helps build the necessary brand trust for a skincare product, though with $2,400 in total spend, keep an eye on how engagement translates directly into outbound traffic.</td></tr><tr><td>CPM</td><td>$28.24</td><td>$12.00 - $39.44</td><td>Within benchmark</td><td></td><td></td><td>A $28.24 CPM is very typical for competitive skincare auctions on Meta, aligning well with broader mid-range industry costs. Your 85K impressions efficiently utilized the $2,400 budget without facing extreme audience saturation penalties.</td></tr><tr><td>Conversion rate</td><td>2.4%</td><td>1.76% - 3.75%</td><td>Within benchmark</td><td></td><td></td><td>Your 2.4% conversion rate meets the confirmed benchmark standard, but with only 1,950 clicks driving this metric, your total conversion count is likely quite small; consequently, with this few conversions, this rate may not be statistically stable yet.</td></tr><tr><td>CPA</td><td>$51</td><td>$37.92 - $57.42</td><td>Within benchmark</td><td></td><td></td><td>Your $51 acquisition cost falls safely within the acceptable benchmark corridor for skincare, though it skews toward the higher end of the range. Given the $2,400 total spend, sample size is limited, so optimize landing page friction to pull this CPA down closer to the median.</td></tr><tr><td>ROAS</td><td>1.5x</td><td>1.04x - 3.2x</td><td>Within benchmark</td><td></td><td></td><td>A 1.5x ROAS tracks with typical first-purchase platform attribution for startup skincare campaigns where initial trust-building is required. While within the broad benchmark range, it sits on the leaner side, reinforcing that profitability will heavily rely on retention and repeat customer LTV.</td></tr></tbody></table></div>
+            <h4>CSV table</h4>
+            <p>One row per metric. Scroll sideways to see it all.</p>
+            <p class="files__links"><a href="../assets/files/benchfit-example-metrics.csv" download>Download CSV</a></p>
+          </div>
+        </div>
+        <p class="doc__note">The campaign and its results are invented. The research, the benchmark and the report come from a test run on 27 December 2026.<br>The screens on this page replay that run.</p>
+      </div>
+    </section>
+
+    <section class="doc" id="decisions">
+      <h2 class="label">Key decisions</h2>
+      <div class="doc__body">
+        <h3 class="doc__lead">Four choices that shaped the tool, and what each one costs</h3>
+        <table class="grid-table answers">
+          <thead><tr><th scope="col">Decision</th><th scope="col">Reason</th><th scope="col">Trade-off</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Approval before scoring</th><td data-label="Reason">The marketer knows the campaign better than the agent does</td><td data-label="Trade-off">One more step before the report</td></tr>
+            <tr><th scope="row">An estimate instead of “no data”</th><td data-label="Reason">A blank row leaves the marketer where they started</td><td data-label="Trade-off">A less specific range, so it is labelled as an estimate</td></tr>
+            <tr><th scope="row">Confidence checked in code</th><td data-label="Reason">The AI could rate its own single source as High</td><td data-label="Trade-off">A strong report from one publisher cannot be rated High</td></tr>
+            <tr><th scope="row">A light, fast AI model</th><td data-label="Reason">One run makes many calls and has to fit a free quota</td><td data-label="Trade-off">Less depth than a larger model</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc" id="improvements">
+      <h2 class="label">Improvements</h2>
+      <div class="doc__body">
+        <h3 class="doc__lead">What changed after the first version</h3>
+        <table class="grid-table answers">
+          <thead><tr><th scope="col">Area</th><th scope="col">First version</th><th scope="col">Now</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Order</th><td data-label="First version">The AI could see the results while it set the benchmark</td><td data-label="Now">Results are entered <strong>only after approval</strong></td></tr>
+            <tr><th scope="row">Coverage</th><td data-label="First version">The agent chose the metrics and missed some, such as CPM</td><td data-label="Now"><strong>Every metric the marketer chooses</strong> is researched</td></tr>
+            <tr><th scope="row">Dead ends</th><td data-label="First version">“No benchmark available”</td><td data-label="Now">A general estimate, <strong>labelled with its confidence</strong></td></tr>
+            <tr><th scope="row">Confidence</th><td data-label="First version">One source could be rated High</td><td data-label="Now">High needs <strong>two independent, current websites</strong></td></tr>
+            <tr><th scope="row">Trend</th><td data-label="First version">Each report stood alone</td><td data-label="Now">Results are <strong>compared with the last run</strong></td></tr>
+            <tr><th scope="row">Errors</th><td data-label="First version">A generic crash page</td><td data-label="Now"><strong>The real reason</strong>, with a prompt to try again</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc" id="limits">
+      <h2 class="label">Limitations</h2>
+      <div class="doc__body">
+        <div class="doc__cols">
+          <div><h4>Consistency</h4><p>Five runs of the same campaign gave different conversion rate ranges, from 0.5%–1.5% to 3.45%–7.26%, and all were rated High. The code counts sources but does not compare runs.</p></div>
+          <div><h4>Source quality</h4><p>The AI grades each source itself. Code should also check that the supporting text, such as a sample size, really appears on the page.</p></div>
+        </div>
+        <h4 class="grades__title">Next step: a grading system for sources</h4>
+        <table class="grid-table levels grades">
+          <thead><tr><th scope="col">Grade</th><th scope="col">What the source shows</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td data-label="What the source shows">Original data, with the sample size and period stated</td></tr>
+            <tr><th scope="row">B</th><td data-label="What the source shows">Original data without a sample size or period, or a figure that names its original report and year</td></tr>
+            <tr><th scope="row">C</th><td data-label="What the source shows">A figure with no stated origin</td></tr>
+            <tr><th scope="row">Excluded</th><td data-label="What the source shows">No figure for the metric</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <a class="next" href="project-03.html">
+    <span class="label">Next project</span>
+    <span class="display">Fashion Unravelled</span>
+  </a>
+</body>
+</html>
