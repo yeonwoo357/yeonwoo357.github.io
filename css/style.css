@@ -692,6 +692,8 @@ h3.case__lead { font-size: clamp(1.75rem, 3vw, 3rem); font-weight: var(--medium)
 
 /* BenchFit: 마케터용 케이스 스터디. 상단, 커버, 정보 줄만 프로젝트 1과 같고 본문은 문서형. 라임은 면에만 쓰고 글자는 검정 */
 .bf { --brand: #c5d927; --brand-ink: #0b0b0c; --tint: #f4f5ee; }
+.bf .facts dd { text-wrap: balance; }
+@media (min-width: 37.5rem) { .bf .facts { display: flex; justify-content: space-between; gap: 1.5rem; } .bf .facts div { flex: none; } }
 .bf .cover { --cover-bg: #c5d927; --cover-fg: #0b0b0c; }
 .bf .cover__main { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
 .bf .cover__logo { width: clamp(15rem, 24vw, 24rem); }
